@@ -15,7 +15,19 @@ Config Entries are configuration data that are persistently stored by MMRC. A co
 
 More information about surfacing errors and requesting a retry are in [Handling Setup Failures](handling_setup_failures.md).
 
-![alt text](image.png)
+```mermaid
+stateDiagram-v2
+    [*] --> NotLoaded
+
+    NotLoaded --> Loaded : Load
+    Loaded --> NotLoaded : Unload
+    NotLoaded --> SetupError : Setup Failed
+    SetupError --> NotLoaded : Return
+    NotLoaded --> SetupRetry : Retry
+    SetupRetry --> NotLoaded : Return
+    Loaded --> MigrationError : Migration Failed
+    Loaded --> FailedUnload : Unload Failed
+```
 
 ## Setting up an entry
 During startup, MMRC first calls the normal domain setup, and then call the method `setupEntry(entry)` for each entry. If a new Config Entry is created at runtime, MMRC will also call `setupEntry(entry)`.

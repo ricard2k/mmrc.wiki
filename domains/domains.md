@@ -1,13 +1,13 @@
 # Domains
 
 ```mermaid
- flowchart LR
-     DM[Domain]:::lightblue
-    EN[Entity]:::lightblue
-    CE[Config Entry]:::lightpink
-    SR[Service Registry]:::lightgreen
-    ER[Entity Registry]:::lightgreen
-    MB[Message Bus]:::lightgreen
+  flowchart LR
+     DM[Domain]:::pastelblue
+    EN[Entity]:::pastelblue
+    CE[Config Entry]:::pastelpink
+    SR[Service Registry]:::pastelgreen
+    ER[Entity Registry]:::pastelgreen
+    MB[Message Bus]:::pastelgreen
 
     DM -->|entities| EN
     EN -->|config| DM
@@ -17,9 +17,9 @@
     MB -->|Set state messages| EN
     CE -->|config| EN
 
-    classDef lightblue fill:#ADD8E6;
-    classDef lightpink fill:#FFB6C1;
-    classDef lightgreen fill:#90EE90;
+    classDef pastelblue fill:#AFCBFF,color:#000;
+    classDef pastelpink fill:#FFB3BA,color:#000;
+    classDef pastelgreen fill:#B9E8C9,color:#000;
 ```
 
 ## Configuration

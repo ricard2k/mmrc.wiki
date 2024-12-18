@@ -9,4 +9,45 @@ MMRC consists of four main parts. In addition to these main parts, it includes m
 |Service Registry| It provides a centralized registry for services, enabling other components to discover and invoke these services. Listens on the message bus for callService messages and allows other code to register service actions.|
 |Timer|Sends a timeChanged message periodically on the message bus.|
 
-![Architecture components](image-2.png)
+```mermaid
+graph TD
+    subgraph EN["Domains"]
+        subgraph "Hardware Domain"
+            SE["Sensor"]
+            BS["Binary Sensor"]
+        end
+        subgraph "Signals Domain"
+            SI["Signal"]
+            SSM["Signal Mast"]
+        end
+        subgraph "Track Domain"
+            BL["Block"]
+            TO["Turnout"]
+        end
+        subgraph "Trains Domain"
+            LO["Locomotive"]
+            CA["Car"]
+        end
+        subgraph "Automation Domain"
+            WA["Warrant"]
+        end
+    end 
+
+    MB["Message Bus"]
+    SM["State Machine"]
+    SR["Service Registry"]
+    TI["Timer"]
+    ER["Entity Registry"]
+
+    SM -->|state changed messages| MB
+    MB -->|callService\nmessages| SR
+    SR -->|serviceCalled\nmessages| MB
+    TI -->|periodic ticks| MB
+    EN -->|fire messages| MB
+    MB -->|call event listeners| EN
+
+    EN -->|register entities| ER
+    ER -->|entity register changes| MB
+    
+    SM -->|set state| EN
+```
