@@ -1,0 +1,44 @@
+@startuml MMRC Core
+
+package "Domains" as EN {
+    component "Hardware Domain" as CD {
+        entity "Sensor" as SE
+        entity "Binary Sensor" as BS
+    }
+    component "Signals Domain" as SD {
+        entity "Signal" as SI
+        entity "Signal Mast" as SSM
+    }
+    
+    component "Track Domain" as TD {
+        entity "Block" as BL
+        entity "Turnout" as TO
+    }
+    component "Trains Domain" as TR {
+        entity "Locomotive" as LO
+        entity "Car" as CA
+    }
+    component "Automation Domain" as AD {
+        entity "Warrant" as WA
+    }
+} 
+
+component "Message Bus" as MB
+
+component "State Machine" as SM
+component "Service Registry" as SR
+component "Timer" as TI
+
+component "Entity Registry" as ER
+
+SM -down-> MB : state changed messages
+SM -left-> EN : set state
+MB -down-> SR : callService\nmessages
+SR -up-> MB : serviceCalled\nmessages
+TI -left-> MB : periodic ticks
+EN -right-> MB : fire messages
+MB -left-> EN : call event listeners
+
+EN -down-> ER : register entities
+ER -right-> MB : entity register changes
+@enduml

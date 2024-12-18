@@ -1,0 +1,18 @@
+@startuml Domain Components
+
+component "Domain" as DM #LightBlue
+component "Entity" as EN #LightBlue
+component "Config Entry" as CE #LightPink
+component "Service Registry" as SR #LightGreen
+component "Entity Registry" as ER #LightGreen
+component "Message Bus" as MB #LightGreen
+
+DM -down-> EN : entities
+EN -up-> DM : config
+EN -down-> ER : registration
+EN -right-> SR : service registration
+EN -left-> MB : State change messages
+MB -right-> EN : Set state messages
+CE -up-> EN : config
+
+@enduml
