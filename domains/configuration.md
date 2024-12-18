@@ -13,7 +13,7 @@ Config Entries are configuration data that are persistently stored by MMRC. A co
 |migration error|The config entry had to be migrated to a newer version, but the migration failed.|
 |failed unload|The config entry was attempted to be unloaded, but this was either not supported or it raised an exception.|
 
-More information about surfacing errors and requesting a retry are in [Handling Setup Failures](handling_setup_failures.md).
+More information about surfacing errors and requesting a retry are in [Handling Setup Failures](handling_setup_failures).
 
 ```mermaid
 stateDiagram-v2
